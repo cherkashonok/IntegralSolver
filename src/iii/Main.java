@@ -7,6 +7,8 @@ import java.util.*;                                 // импорт всех к�
 
 
 public class Main {
+    static final boolean TEST = false;
+
     public static void main(String[] args) throws MyException {
         double a;
         double b;
@@ -27,5 +29,11 @@ public class Main {
 
         System.out.printf("\nНа отрезке [%.3f; %.3f] интеграл от введённой функции равен %.5f\n", a, b, solver.calculate(func));
         System.out.printf("Погрешность вычислений равна %.5f", solver.calculate_pogreshnost(func));
+
+        if (TEST) {
+            IntegralSolver.MyMathFunc f = (x) -> { return 3*Math.pow(x, 3); };
+            double r = IntegralSolver.proizvodnaya(f, 1, 0.5);
+            System.out.println(r);
+        }
     }
 }

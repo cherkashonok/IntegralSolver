@@ -206,16 +206,26 @@ public class IntegralSolver {
         return eps;
     }
 
-    static double proizvodnaya(MyMathFunc func, double x) {
-        return proizvodnaya(func, 1, x);
-    }
+    public static double proizvodnaya(MyMathFunc func, int n, double a) throws IllegalArgumentException{
+        /* Формула для вычисления n-ой производной взята из книги
+        *  "Численные методы", Н.С. Бахвалов, Н.П.Жидков, Г.М.Кобельков, параграф 3, пункт 15
+        *  http://www.physics.gov.az/book_Ch/Bahvalov.pdf
+        *  Вычисление бесконечного ряда в формуле упрощено отношением членов ряда*/
 
-    static double proizvodnaya(MyMathFunc func, int n, double x) {
-        final double dx = Math.pow(10, -4);
+        if (n <= 0)
+            throw new IllegalArgumentException("Разряд производной неверен");
 
-        if (n == 1)
-            return (func.f(x+dx) - func.f(x)) / dx;
-        else
-            return (proizvodnaya(func, n-1, x+dx) - proizvodnaya(func, n-1, x)) / dx;
+        double res, h = Math.pow(10, -2), f_k, f_k1, T_k, T_k1;
+        res = T_k = Math.pow(-1, n) * func.f(a);
+
+        for (int k=0; k<n; k++) {
+           f_k = func.f(a + k*h);
+           f_k1 = func.f(a + (k+1)*h);
+           T_k1 = (-T_k) * (n-k) * f_k1 / (k+1) / f_k;
+           res += T_k1;
+           T_k = T_k1;
+        }
+        res *= 1 / Math.pow(h, n);
+        return res;
     }
 }
